@@ -1,8 +1,8 @@
-# Paisa Vasool (paisa वसूल) 🤑💸
+# Paisa Vasool (paisa वसूल)👌
 
 **Stay broke, responsibly.** A simple money app for college students: track your own spending and split shared bills.
 
-**Live demo:** https://samwerehere.github.io/Paisa-Vasool/
+**🚀Live demo:** https://samwerehere.github.io/Paisa-Vasool/
 
 ## Features:
 
