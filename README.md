@@ -29,6 +29,7 @@ Both tools have light and dark modes.
 4. Match the biggest debtor with the biggest creditor until everyone is settled.
 
 ## Built with
+- Stitch by Google
 - HTML and JavaScript
 - Tailwind CSS (CDN)
 - Google Fonts and Material Symbols
