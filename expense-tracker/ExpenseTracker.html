@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker — Paisa Vasool</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2F1D4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#463366',
+        'light-on-primary-container': '#B49DD8',
+        'light-secondary': '#97480F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF9A5C',
+        'light-on-secondary-container': '#733200',
+        'light-tertiary': '#002E1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00462D',
+        'light-on-tertiary-container': '#76B492',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1E1925',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#E0D7E7',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF0FF',
+        'light-surface-container': '#F4EAFB',
+        'light-surface-container-high': '#EFE5F5',
+        'light-surface-container-highest': '#E9DFEF',
+        'light-on-surface': '#1E1925',
+        'light-surface-variant': '#E8E0EC',
+        'light-on-surface-variant': '#49454E',
+        'light-outline': '#7B757F',
+        'light-outline-variant': '#CBC4CF',
+        'light-inverse-surface': '#342E3A',
+        'light-inverse-on-surface': '#F7EDFE',
+        'light-inverse-primary': '#D4BCF9',
+        'dark-primary': '#D4BCF9',
+        'dark-on-primary': '#392659',
+        'dark-primary-container': '#463366',
+        'dark-on-primary-container': '#B49DD8',
+        'dark-secondary': '#FFB68D',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#843B00',
+        'dark-on-secondary-container': '#FFB183',
+        'dark-tertiary': '#95D4B1',
+        'dark-on-tertiary': '#003823',
+        'dark-tertiary-container': '#00462D',
+        'dark-on-tertiary-container': '#76B492',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#16111C',
+        'dark-on-background': '#E9DFEF',
+        'dark-surface': '#16111C',
+        'dark-surface-dim': '#16111C',
+        'dark-surface-bright': '#3C3743',
+        'dark-surface-container-lowest': '#110C17',
+        'dark-surface-container-low': '#1E1925',
+        'dark-surface-container': '#221D29',
+        'dark-surface-container-high': '#2D2834',
+        'dark-surface-container-highest': '#38323F',
+        'dark-on-surface': '#E9DFEF',
+        'dark-surface-variant': '#49454E',
+        'dark-on-surface-variant': '#CBC4CF',
+        'dark-outline': '#958E99',
+        'dark-outline-variant': '#49454E',
+        'dark-inverse-surface': '#E9DFEF',
+        'dark-inverse-on-surface': '#342E3A',
+        'dark-inverse-primary': '#69558A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="headline-md">Paisa Vasool</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Expense Tracker</p>
+          </div>
+        </div>
+       
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../index.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <button id="theme-toggle-btn" type="button" aria-pressed="true" aria-label="Toggle dark mode" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change" fdprocessedid="sachj">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span id="theme-toggle-label">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top Metrics & Controls Strip -->
+      <section aria-label="Budget and balance overview" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <!-- Weekly Budget Target -->
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Weekly Budget Target</span>
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">flag</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative flex-1">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">₹</span>
+              <input id="weekly-target-input" type="number" step="1" min="1" value="1500.00" aria-label="Weekly budget target" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low pl-7 pr-gutter-sm py-gutter-xs font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary" fdprocessedid="w8qr9">
+            </div>
+            <button id="save-target-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change" fdprocessedid="5esv9j">
+              <span data-design-text-token="label-lg">Set Target</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Optional Balance -->
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Optional Balance</span>
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input id="balance-toggle" type="checkbox" checked="" class="rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Track</span>
+            </label>
+          </div>
+          <div id="balance-active-wrap" class="flex items-center gap-gutter-sm opacity-50 pointer-events-none">
+            <div class="relative flex-1">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">₹</span>
+              <input id="balance-input" type="number" step="0.01" value="4250.00" aria-label="Current balance" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low pl-7 pr-gutter-sm py-gutter-xs font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary" fdprocessedid="r8n83g">
+            </div>
+            <button id="save-balance-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change" fdprocessedid="lbbvpm">
+              <span data-design-text-token="label-lg">Update</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Current Week Pace -->
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Current Week Pace</span>
+            <span id="top-trend-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">On track</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="top-week-spend" class="font-mono text-mono-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-lg">₹90.00</span>
+            <span id="top-week-target" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">of ₹100.00</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Two-Column Split: Expense Entry + Calendar (Left) | Current Week Trend (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column (7 cols): Daily Expense Entry FIRST, then Calendar -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Selected Day Expense Entry + Day List (First) -->
+          <article id="entry-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="scroll-mt-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <h2 id="selected-day-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Monday, Dec 28</h2>
+              <span id="selected-day-total" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-md">Day total: ₹0.00</span>
+            </header>
+
+            <!-- Category Pills -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Category</span>
+              <div id="category-chips" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Expense category">
+                <button type="button" data-category="Food" aria-pressed="true" class="cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change" fdprocessedid="x8pw0k">Food</button>
+                <button type="button" data-category="Commute" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change" fdprocessedid="r2hv5g">Commute</button>
+                <button type="button" data-category="Fun" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change" fdprocessedid="z386ed">Fun</button>
+                <button type="button" data-category="Study Materials" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change" fdprocessedid="xt6ui">Study Materials</button>
+                <button type="button" data-category="Other" aria-pressed="false" class="cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change" fdprocessedid="4kzs6d">Other</button>
+              </div>
+            </div>
+
+            <!-- Form Row -->
+            <form id="expense-form" novalidate="" class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
+              <label class="sm:col-span-3 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Amount</span>
+                <div class="relative flex items-center">
+                  <span class="absolute left-3 font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">₹</span>
+                  <input id="expense-amount" type="number" step="0.01" min="0.01" placeholder="0.00" inputmode="decimal" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low pl-7 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary" fdprocessedid="q1pt6a">
+                </div>
+              </label>
+
+              <label class="sm:col-span-5 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Note</span>
+                <input id="expense-note" type="text" placeholder="e.g. Canteen coffee" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary" fdprocessedid="8w1bi">
+              </label>
+
+              <div class="sm:col-span-4">
+                <button id="add-expense-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change" fdprocessedid="zwcnw">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Add Expense</span>
+                </button>
+              </div>
+            </form>
+            <p id="expense-form-error" role="alert" hidden="" class="font-body text-body-md text-light-error dark:text-dark-error">Enter an amount greater than ₹0.</p>
+
+            <!-- Selected Day Entries -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Entries</h3>
+              <ul id="day-expense-list" class="flex flex-col gap-gutter-sm"><li class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No expenses for this date.</li></ul>
+            </div>
+          </article>
+
+          <!-- Calendar Card (Second) -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <h2 id="calendar-month-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">December 2026</h2>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="prev-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" fdprocessedid="go6k2j">
+                  <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+                <button id="next-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next month" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" fdprocessedid="qhs2re">
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-gutter-xs text-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Sun</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Mon</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Tue</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Wed</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Thu</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Fri</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-xs">Sat</span>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs"><div class="min-h-[68px] rounded bg-light-surface-container-low/40 dark:bg-dark-surface-container-low/40 border border-transparent"></div><div class="min-h-[68px] rounded bg-light-surface-container-low/40 dark:bg-dark-surface-container-low/40 border border-transparent"></div><button type="button" data-date="2026-12-01" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="gmjk4d"><span class="font-mono text-mono-sm tabular-nums">1</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-02" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="qjlw2a"><span class="font-mono text-mono-sm tabular-nums">2</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹145.00</span></button><button type="button" data-date="2026-12-03" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="w4umln"><span class="font-mono text-mono-sm tabular-nums">3</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹280.00</span></button><button type="button" data-date="2026-12-04" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="si0mp"><span class="font-mono text-mono-sm tabular-nums">4</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹120.00</span></button><button type="button" data-date="2026-12-05" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="hjz7lo"><span class="font-mono text-mono-sm tabular-nums">5</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹250.00</span></button><button type="button" data-date="2026-12-06" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="ji9af"><span class="font-mono text-mono-sm tabular-nums">6</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-07" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="ce4i6b"><span class="font-mono text-mono-sm tabular-nums">7</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-08" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="zaajvo"><span class="font-mono text-mono-sm tabular-nums">8</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹190.00</span></button><button type="button" data-date="2026-12-09" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="961etu"><span class="font-mono text-mono-sm tabular-nums">9</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-10" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="djpf0m"><span class="font-mono text-mono-sm tabular-nums">10</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹340.00</span></button><button type="button" data-date="2026-12-11" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="plpbyt"><span class="font-mono text-mono-sm tabular-nums">11</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹95.00</span></button><button type="button" data-date="2026-12-12" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="o44syc"><span class="font-mono text-mono-sm tabular-nums">12</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹310.00</span></button><button type="button" data-date="2026-12-13" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="zen73"><span class="font-mono text-mono-sm tabular-nums">13</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹150.00</span></button><button type="button" data-date="2026-12-14" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="r3up50a"><span class="font-mono text-mono-sm tabular-nums">14</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-15" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="0idbzm"><span class="font-mono text-mono-sm tabular-nums">15</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹110.00</span></button><button type="button" data-date="2026-12-16" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="lm6ku"><span class="font-mono text-mono-sm tabular-nums">16</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-17" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="q6x0x"><span class="font-mono text-mono-sm tabular-nums">17</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹120.00</span></button><button type="button" data-date="2026-12-18" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="azxc46"><span class="font-mono text-mono-sm tabular-nums">18</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-19" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="o3ymvr"><span class="font-mono text-mono-sm tabular-nums">19</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹195.00</span></button><button type="button" data-date="2026-12-20" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="nf236r"><span class="font-mono text-mono-sm tabular-nums">20</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹260.00</span></button><button type="button" data-date="2026-12-21" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="1gqweu"><span class="font-mono text-mono-sm tabular-nums">21</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-22" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="z7xg8g"><span class="font-mono text-mono-sm tabular-nums">22</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹215.00</span></button><button type="button" data-date="2026-12-23" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="80c36i"><span class="font-mono text-mono-sm tabular-nums">23</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-24" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="uonqah"><span class="font-mono text-mono-sm tabular-nums">24</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹290.00</span></button><button type="button" data-date="2026-12-25" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="pl60d8"><span class="font-mono text-mono-sm tabular-nums">25</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-26" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="8gg1ek"><span class="font-mono text-mono-sm tabular-nums">26</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹160.00</span></button><button type="button" data-date="2026-12-27" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="hy71l9"><span class="font-mono text-mono-sm tabular-nums">27</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-28" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-light-primary dark:border-dark-primary" fdprocessedid="d9wf9s"><span class="font-mono text-mono-sm tabular-nums">28</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-29" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="simhxy"><span class="font-mono text-mono-sm tabular-nums">29</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button><button type="button" data-date="2026-12-30" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="qedrc4q"><span class="font-mono text-mono-sm tabular-nums">30</span><span class="sm:hidden w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span><span class="hidden sm:inline font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">₹90.00</span></button><button type="button" data-date="2026-12-31" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high" fdprocessedid="xhtjkr"><span class="font-mono text-mono-sm tabular-nums">31</span><span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span></button></div>
+          </article>
+        </section>
+
+        <!-- Right Column (5 cols): Current Week Summary & Trend -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Current Week Summary & Trend -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Current Week Trend</h2>
+              <span id="current-week-range" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Dec 27 – 31</span>
+            </header>
+
+            <!-- Current Week Progress -->
+            <div id="current-week-summary" class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Week 5</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Near limit</span></div><div class="flex items-center justify-between gap-gutter-sm"><div class="flex-1 h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-warning" style="width: 90%"></div></div><span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">₹90.00 / ₹100.00</span></div></div>
+
+            <!-- Trend Alert Box -->
+            <div id="trend-alert-box" class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm"><div class="flex flex-col"><span class="font-label text-label-lg text-light-tertiary dark:text-dark-tertiary">Within target</span><span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top category: Other (₹90.00)</span></div><span class="font-mono text-mono-md text-light-tertiary dark:text-dark-tertiary tabular-nums">-₹10.00</span></div>
+
+            <!-- Category Breakdown for Current Week -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Categories</h3>
+                <span id="category-week-total" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹90.00</span>
+              </div>
+              <div id="category-breakdown" class="flex flex-col gap-gutter-sm"><div class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between text-body-md"><span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Food</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹0.00 (0%)</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 0%"></div></div></div><div class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between text-body-md"><span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Commute</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹0.00 (0%)</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 0%"></div></div></div><div class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between text-body-md"><span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Fun</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹0.00 (0%)</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 0%"></div></div></div><div class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between text-body-md"><span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Study Materials</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹0.00 (0%)</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 0%"></div></div></div><div class="flex flex-col gap-gutter-xs"><div class="flex items-center justify-between text-body-md"><span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Other</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">₹90.00 (100%)</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden"><div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 100%"></div></div></div></div>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'quadledger_expenses_inr_v1';
+      var THEME_KEY = 'paisavasool_theme_v1';
+      var CATEGORIES = ['Food', 'Commute', 'Fun', 'Study Materials', 'Other'];
+      var MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      var defaultData = {
+        weeklyTarget: 0,
+        trackBalance: true,
+        balance: 0,
+        expenses: []
+      };
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.expenses)) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+    var state = loadState();
+    var today = new Date();
+    var currentYear = today.getFullYear();
+    var currentMonth = today.getMonth();
+    var selectedDate = today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') + '-' +
+        String(today.getDate()).padStart(2, '0');
+
+    var selectedCategory = 'Food';
+
+      function formatMoney(val) {
+        var num = Number(val) || 0;
+        return '₹' + num.toFixed(2);
+      }
+
+      function pad(n) {
+        return n < 10 ? '0' + n : '' + n;
+      }
+
+      function toDateKey(y, m, d) {
+        return y + '-' + pad(m + 1) + '-' + pad(d);
+      }
+
+      function parseDateKey(key) {
+        var parts = key.split('-');
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function getWeeksOfMonth(year, month) {
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        var weeks = [];
+        var currentWeek = [];
+        for (var d = 1; d <= daysInMonth; d++) {
+          var dt = new Date(year, month, d);
+          currentWeek.push(toDateKey(year, month, d));
+          if (dt.getDay() === 6 || d === daysInMonth) {
+            weeks.push(currentWeek);
+            currentWeek = [];
+          }
+        }
+        return weeks;
+      }
+
+      function getExpensesForDate(dateKey) {
+        return state.expenses.filter(function (e) { return e.date === dateKey; });
+      }
+
+      function getExpensesForDates(dateKeys) {
+        var set = {};
+        dateKeys.forEach(function (k) { set[k] = true; });
+        return state.expenses.filter(function (e) { return !!set[e.date]; });
+      }
+
+      function sumExpenses(list) {
+        return list.reduce(function (acc, item) { return acc + Number(item.amount || 0); }, 0);
+      }
+
+      function renderCalendar() {
+        var titleEl = document.getElementById('calendar-month-title');
+        var gridEl = document.getElementById('calendar-grid');
+        if (titleEl) titleEl.textContent = MONTH_NAMES[currentMonth] + ' ' + currentYear;
+        if (!gridEl) return;
+
+        var firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        var daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        var html = '';
+
+        for (var i = 0; i < firstDay; i++) {
+          html += '<div class="min-h-[68px] rounded bg-light-surface-container-low/40 dark:bg-dark-surface-container-low/40 border border-transparent"></div>';
+        }
+
+        for (var d = 1; d <= daysInMonth; d++) {
+          var key = toDateKey(currentYear, currentMonth, d);
+          var dayExps = getExpensesForDate(key);
+          var total = sumExpenses(dayExps);
+          var isSelected = key === selectedDate;
+
+          var btnClass = isSelected
+            ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-light-primary dark:border-dark-primary'
+            : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high';
+
+          var subClass = isSelected ? 'text-light-on-primary dark:text-dark-on-primary' : 'text-light-primary dark:text-dark-primary';
+
+          html += '<button type="button" data-date="' + key + '" class="cal-day min-h-[56px] sm:min-h-[68px] rounded border p-gutter-xs flex flex-col justify-between items-start text-left transition-colors duration-state-change ease-state-change ' + btnClass + '">';
+          html += '<span class="font-mono text-mono-sm tabular-nums">' + d + '</span>';
+          if (total > 0) {
+            var dotClass = isSelected ? 'bg-light-on-primary dark:bg-dark-on-primary' : 'bg-light-primary dark:bg-dark-primary';
+            html += '<span class="sm:hidden w-1.5 h-1.5 rounded-full ' + dotClass + '" aria-hidden="true"></span>';
+            html += '<span class="hidden sm:inline font-mono text-mono-sm tabular-nums ' + subClass + '">' + formatMoney(total) + '</span>';
+          } else {
+            html += '<span class="hidden sm:inline font-mono text-mono-sm opacity-0">₹0</span>';
+          }
+          html += '</button>';
+        }
+
+        gridEl.innerHTML = html;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderSelectedDay() {
+        var dt = parseDateKey(selectedDate);
+        var dayTitle = DAY_NAMES[dt.getDay()] + ', ' + MONTH_NAMES[dt.getMonth()].slice(0, 3) + ' ' + dt.getDate();
+        var titleEl = document.getElementById('selected-day-title');
+        if (titleEl) titleEl.textContent = dayTitle;
+
+        var dayExps = getExpensesForDate(selectedDate);
+        var dayTotal = sumExpenses(dayExps);
+        var totalEl = document.getElementById('selected-day-total');
+        if (totalEl) totalEl.textContent = 'Day total: ' + formatMoney(dayTotal);
+
+        var listEl = document.getElementById('day-expense-list');
+        if (!listEl) return;
+
+        if (dayExps.length === 0) {
+          listEl.innerHTML = '<li class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No expenses for this date.</li>';
+          return;
+        }
+
+        var html = '';
+        dayExps.forEach(function (item) {
+          html += '<li class="flex items-center justify-between gap-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm">';
+          html += '<div class="flex items-center gap-gutter-sm min-w-0">';
+          html += '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">' + escapeHtml(item.category) + '</span>';
+          html += '<span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">' + escapeHtml(item.note) + '</span>';
+          html += '</div>';
+          html += '<div class="flex items-center gap-gutter-sm shrink-0">';
+          html += '<span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">' + formatMoney(item.amount) + '</span>';
+          html += '<button type="button" data-delete-id="' + item.id + '" aria-label="Delete expense" class="del-exp-btn w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error flex items-center justify-center transition-colors duration-state-change ease-state-change">';
+          html += '<span class="material-symbols-outlined text-[16px] pointer-events-none">delete</span>';
+          html += '</button>';
+          html += '</div>';
+          html += '</li>';
+        });
+        listEl.innerHTML = html;
+      }
+
+      function renderCurrentWeekTrend() {
+  var target = Number(state.weeklyTarget) || 1500;
+
+  // Full Sunday–Saturday week, even across months or years
+  var sel = parseDateKey(selectedDate);
+  var activeWeekDates = [];
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(sel.getFullYear(), sel.getMonth(), sel.getDate() - sel.getDay() + i);
+    activeWeekDates.push(toDateKey(d.getFullYear(), d.getMonth(), d.getDate()));
+  }
+
+  var activeWeekExps = getExpensesForDates(activeWeekDates);
+  // Round to paise to avoid errors like "+₹0.00 over"
+  var activeTotal = Math.round(sumExpenses(activeWeekExps) * 100) / 100;
+
+  var first = parseDateKey(activeWeekDates[0]);
+  var last = parseDateKey(activeWeekDates[6]);
+  var rangeLabel = MONTH_NAMES[first.getMonth()].slice(0, 3) + ' ' + first.getDate() +
+    ' – ' + MONTH_NAMES[last.getMonth()].slice(0, 3) + ' ' + last.getDate();
+
+  var rangeEl = document.getElementById('current-week-range');
+  if (rangeEl) rangeEl.textContent = rangeLabel;
+
+  var pct = Math.min(100, Math.round((activeTotal / target) * 100));
+  var diff = activeTotal - target;
+  var statusBadge = '';
+  var barColor = 'bg-light-secondary dark:bg-dark-secondary';
+  if (diff > 0) {
+    statusBadge = '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm tabular-nums">+' + formatMoney(diff) + ' over</span>';
+    barColor = 'bg-light-error dark:bg-dark-error';
+  } else if (pct >= 85) {
+    statusBadge = '<span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Near limit</span>';
+    barColor = 'bg-warning';
+  } else {
+    statusBadge = '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm">On track</span>';
+  }
+
+  var summaryEl = document.getElementById('current-week-summary');
+  if (summaryEl) {
+    summaryEl.innerHTML =
+      '<div class="flex items-center justify-between gap-gutter-sm">' +
+        '<span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Selected week</span>' +
+        statusBadge +
+      '</div>' +
+      '<div class="flex items-center justify-between gap-gutter-sm">' +
+        '<div class="flex-1 h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">' +
+          '<div class="h-full rounded-full ' + barColor + '" style="width: ' + pct + '%"></div>' +
+        '</div>' +
+        '<span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">' + formatMoney(activeTotal) + ' / ' + formatMoney(target) + '</span>' +
+      '</div>';
+  }
+
+  var catMap = {};
+  CATEGORIES.forEach(function (c) { catMap[c] = 0; });
+  activeWeekExps.forEach(function (e) {
+    catMap[e.category] = (catMap[e.category] || 0) + Number(e.amount || 0);
+  });
+
+  var topCat = 'Food';
+  var topCatAmt = 0;
+  CATEGORIES.forEach(function (c) {
+    if (catMap[c] > topCatAmt) {
+      topCatAmt = catMap[c];
+      topCat = c;
+    }
+  });
+
+  var topSpendEl = document.getElementById('top-week-spend');
+  var topTargetEl = document.getElementById('top-week-target');
+  var catWeekTotalEl = document.getElementById('category-week-total');
+  if (topSpendEl) topSpendEl.textContent = formatMoney(activeTotal);
+  if (topTargetEl) topTargetEl.textContent = 'of ' + formatMoney(target);
+  if (catWeekTotalEl) catWeekTotalEl.textContent = formatMoney(activeTotal);
+
+  var topPill = document.getElementById('top-trend-pill');
+  var alertBox = document.getElementById('trend-alert-box');
+
+  if (activeTotal > target) {
+    if (topPill) {
+      topPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm';
+      topPill.textContent = 'Over trend';
+    }
+    if (alertBox) {
+      alertBox.innerHTML =
+        '<div class="flex flex-col">' +
+          '<span class="font-label text-label-lg text-light-error dark:text-dark-error">Excess spending</span>' +
+          '<span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Top: ' + escapeHtml(topCat) + ' (' + formatMoney(topCatAmt) + ')</span>' +
+        '</div>' +
+        '<span class="font-mono text-mono-md text-light-error dark:text-dark-error tabular-nums">+' + formatMoney(activeTotal - target) + '</span>';
+    }
+  } else {
+    if (topPill) {
+      topPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm';
+      topPill.textContent = 'On track';
+    }
+    if (alertBox) {
+      alertBox.innerHTML =
+        '<div class="flex flex-col">' +
+          '<span class="font-label text-label-lg text-light-tertiary dark:text-dark-tertiary">Within target</span>' +
+          '<span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + (activeTotal > 0 ? 'Top: ' + escapeHtml(topCat) + ' (' + formatMoney(topCatAmt) + ')' : 'No expenses yet') + '</span>' +
+        '</div>' +
+        '<span class="font-mono text-mono-md text-light-tertiary dark:text-dark-tertiary tabular-nums">-' + formatMoney(target - activeTotal) + '</span>';
+    }
+  }
+
+  // Category breakdown bars
+  var catEl = document.getElementById('category-breakdown');
+  if (!catEl) return;
+  var catHtml = '';
+  CATEGORIES.forEach(function (cat) {
+    var amt = catMap[cat] || 0;
+    var share = activeTotal > 0 ? Math.round((amt / activeTotal) * 100) : 0;
+    catHtml += '<div class="flex flex-col gap-gutter-xs">';
+    catHtml += '<div class="flex items-center justify-between text-body-md">';
+    catHtml += '<span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">' + cat + '</span>';
+    catHtml += '<span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' + formatMoney(amt) + ' (' + share + '%)</span>';
+    catHtml += '</div>';
+    catHtml += '<div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">';
+    catHtml += '<div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: ' + share + '%"></div>';
+    catHtml += '</div>';
+    catHtml += '</div>';
+  });
+  catEl.innerHTML = catHtml;
+}
+
+      function renderBalanceUI() {
+        var toggle = document.getElementById('balance-toggle');
+        var wrap = document.getElementById('balance-active-wrap');
+        var input = document.getElementById('balance-input');
+        if (toggle) toggle.checked = !!state.trackBalance;
+        if (input) input.value = Number(state.balance || 0).toFixed(2);
+        if (wrap) {
+          if (state.trackBalance) {
+            wrap.classList.remove('opacity-50', 'pointer-events-none');
+          } else {
+            wrap.classList.add('opacity-50', 'pointer-events-none');
+          }
+        }
+      }
+
+      function renderAll() {
+        var targetInput = document.getElementById('weekly-target-input');
+        if (targetInput) targetInput.value = Number(state.weeklyTarget || 1500).toFixed(2);
+        renderBalanceUI();
+        renderCalendar();
+        renderSelectedDay();
+        renderCurrentWeekTrend();
+      }
+
+      function handleAddExpense(e) {
+      if (e) e.preventDefault();
+      var amtInput = document.getElementById('expense-amount');
+      var noteInput = document.getElementById('expense-note');
+      var errorEl = document.getElementById('expense-form-error');
+      var amt = parseFloat(amtInput ? amtInput.value : '');
+      var note = noteInput ? noteInput.value.trim() : '';
+
+      if (isNaN(amt) || amt <= 0) {
+        if (errorEl) errorEl.hidden = false;
+        if (amtInput) amtInput.focus();
+        return;
+      }
+      if (errorEl) errorEl.hidden = true;
+
+      state.expenses.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        date: selectedDate,
+        category: selectedCategory,
+        amount: Number(amt.toFixed(2)),
+        note: note || selectedCategory,
+        tracked: state.trackBalance   // new: remembers if balance was reduced
+      });
+
+      if (state.trackBalance) {
+        state.balance = Number((state.balance - amt).toFixed(2));
+      }
+
+      if (amtInput) amtInput.value = '';
+      if (noteInput) noteInput.value = '';
+      saveState();
+      renderAll();
+}
+
+      // Event Listeners (using delegation for dynamic lists)
+      document.getElementById('calendar-grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('.cal-day');
+        if (!btn) return;
+        selectedDate = btn.getAttribute('data-date');
+        renderAll();
+        var entryCard = document.getElementById('entry-card');
+        if (entryCard) {
+          entryCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        var amtInput = document.getElementById('expense-amount');
+        if (amtInput) {
+          amtInput.focus({ preventScroll: true });
+        }
+      });
+
+      document.getElementById('day-expense-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('.del-exp-btn');
+        if (!btn) return;
+        var id = Number(btn.getAttribute('data-delete-id'));
+        var target = state.expenses.find(function (item) { return item.id === id; });
+        if (target && target.tracked !== false) {   // changed: refund only if it was deducted
+          state.balance = Number((state.balance + Number(target.amount)).toFixed(2));
+        }
+        state.expenses = state.expenses.filter(function (item) { return item.id !== id; });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('category-chips').addEventListener('click', function (e) {
+        var chip = e.target.closest('.cat-chip');
+        if (!chip) return;
+        selectedCategory = chip.getAttribute('data-category');
+        document.querySelectorAll('.cat-chip').forEach(function (c) {
+          var active = c.getAttribute('data-category') === selectedCategory;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            c.className = 'cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          } else {
+            c.className = 'cat-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          }
+        });
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', function () {
+        currentMonth -= 1;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear -= 1;
+        }
+        selectedDate = toDateKey(currentYear, currentMonth, 1);
+        renderAll();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', function () {
+        currentMonth += 1;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear += 1;
+        }
+        selectedDate = toDateKey(currentYear, currentMonth, 1);
+        renderAll();
+      });
+
+      document.getElementById('save-target-btn').addEventListener('click', function () {
+        var val = parseFloat(document.getElementById('weekly-target-input').value);
+        if (!isNaN(val) && val > 0) {
+          state.weeklyTarget = Number(val.toFixed(2));
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('balance-toggle').addEventListener('change', function (e) {
+        state.trackBalance = e.target.checked;
+        saveState();
+        renderBalanceUI();
+      });
+
+      document.getElementById('save-balance-btn').addEventListener('click', function () {
+        var val = parseFloat(document.getElementById('balance-input').value);
+        if (!isNaN(val)) {
+          state.balance = Number(val.toFixed(2));
+          saveState();
+          renderBalanceUI();
+        }
+      });
+
+      document.getElementById('expense-form').addEventListener('submit', handleAddExpense);
+      document.getElementById('add-expense-btn').addEventListener('click', handleAddExpense);
+
+      function applyTheme(isDark) {
+        var root = document.documentElement;
+        var toggleBtn = document.getElementById('theme-toggle-btn');
+        var iconEl = document.getElementById('theme-toggle-icon');
+        var labelEl = document.getElementById('theme-toggle-label');
+        if (isDark) {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        if (iconEl) iconEl.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (labelEl) labelEl.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      var savedTheme = null;
+      try {
+        savedTheme = window.localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      applyTheme(savedTheme === 'dark');
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = !document.documentElement.classList.contains('dark');
+          applyTheme(isDark);
+          try {
+            window.localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
